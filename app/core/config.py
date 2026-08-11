@@ -1,9 +1,13 @@
 from functools import lru_cache
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
 
 class Settings(BaseSettings):
     APP_NAME: str = "Service Booking API"
-    DATABASE_URL: str = "postgresql+psycopg://postgres:Psql%40123@localhost:5432/service_booking_db"
+    DATABASE_URL: str = (
+        "postgresql+psycopg://postgres:Psql%40123@localhost:5432/service_booking_db"
+    )
     SECRET_KEY: str = "change-me"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
@@ -23,8 +27,10 @@ class Settings(BaseSettings):
     REMINDER_POLL_SECONDS: int = 300
     model_config = SettingsConfigDict(env_file=".env", case_sensitive=True)
 
+
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
+
 
 settings = get_settings()
